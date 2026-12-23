@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment secrets (keep .env.example files)
+.env
+.env.*
+!.env.example
+
+# Frontend build output
+client/dist/
+dist/
+
+# Uploaded customer device photos (keep folder placeholder)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Tests, logs & temp files
+coverage/
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/

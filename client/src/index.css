@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@custom-variant dark {
+  &:where(:root:has(> head > meta[name="color-scheme"][content="dark"]) *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(:has(> head > meta[name="color-scheme"][content="light"])) *) {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #f8fafc;
+    color: #0f172a;
+    accent-color: #0d9488;
+    scrollbar-color: #94a3b8 #e2e8f0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html {
+      background-color: #020617;
+      color: #f1f5f9;
+      scrollbar-color: #475569 #0f172a;
+    }
+  }
+
+  @supports (color: light-dark(white, black)) {
+    html {
+      background-color: light-dark(#f8fafc, #020617);
+      color: light-dark(#0f172a, #f1f5f9);
+      scrollbar-color: light-dark(#94a3b8, #475569) light-dark(#e2e8f0, #0f172a);
+    }
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #0d9488;
+      outline-offset: 2px;
+    }
+  }
+
+  input:user-invalid,
+  select:user-invalid,
+  textarea:user-invalid {
+    border-color: #e11d48;
+  }
+}
+
+/* CSS-driven theme toggle icon switching without flash */
+.theme-toggle .theme-when-light {
+  display: inline-flex;
+}
+.theme-toggle .theme-when-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .theme-when-light {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .theme-when-dark {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-when-light {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .theme-when-dark {
+  display: inline-flex;
+}
+
+/* Native modal dialog scroll containment and backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-sticker,
+  #printable-sticker * {
+    visibility: visible;
+  }
+
+  #printable-sticker {
+    position: fixed;
+    inset: 1rem;
+    border: 3px solid #0f172a;
+    box-shadow: none;
+  }
+}
